@@ -31,8 +31,13 @@ local function ChallengeLevel(level, low, high)
 	return level
 end
 
+function ns.RefreshZoneLevels()
+	ns.zoneLevelsStamp = (ns.zoneLevelsStamp or 0) + 1
+end
+
 function ns.SetupZoneLevels(map)
 	local byName, namedMap = {}, nil
+	local stamp
 
 	local function Zone(name)
 		local mapID = map:GetMapID()
@@ -55,6 +60,10 @@ function ns.SetupZoneLevels(map)
 		if other.OnSetAreaLabel == AreaLabelDataProviderMixin.OnSetAreaLabel then
 			local shown, plain
 			other.Label:HookScript("OnUpdate", function(label)
+				if stamp ~= ns.zoneLevelsStamp then
+					shown, plain = nil, nil
+					stamp = ns.zoneLevelsStamp
+				end
 				local text = label.Name:GetText()
 				if not ns.Enabled("zoneLevels") then
 					if plain and text == shown then

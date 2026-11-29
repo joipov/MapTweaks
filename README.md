@@ -20,6 +20,8 @@ The docks and the zeppelin icon are adapted from [Shortest Path Forever](https:/
 | Command | Effect |
 | --- | --- |
 | `/mt`, `/maptweaks` | Open the settings panel |
+| `/mt reset` | Restore settings to defaults |
+| `/mt help` | List these commands |
 
 The addon compartment and the minimap button open the same panel.
 

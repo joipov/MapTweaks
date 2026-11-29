@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.14
+
+Turning zone levels off or on updates the hover label at once, and settings can be reset.
+
+### Changed
+
+- The zone-level setting refreshes the map label on the next hover instead of waiting for the name to change.
+
+### Added
+
+- **Reset settings** in the panel and `/mt reset`. `/mt help` lists commands.
+
 ## 1.3.13
 
 Settings can be copied as a string and pasted on another character or computer.
