@@ -31,13 +31,14 @@ Loaded in TOC order; modules communicate only through the shared `ns` table.
 
 | File | Concern |
 | --- | --- |
-| `Database.lua` | SavedVariables defaults, validation, event frame |
+| `Database.lua` | SavedVariables defaults and validation |
 | `Transports.lua`, `Lines.lua`, `Docks.lua`, `Docks.xml` | Boat and zeppelin docks |
 | `Overlays.lua`, `Exploration.lua` | Unexplored zone terrain |
 | `ZoneRanges.lua`, `ZoneLevels.lua` | Zone level ranges |
 | `EntranceData.lua`, `Entrances.lua`, `Entrances.xml` | Dungeon and raid entrances |
-| `Load.lua` | Installs the features on the world map |
+| `Load.lua` | Event frame, login line, installs the features on the world map |
 | `MinimapButton.lua` | LibDBIcon launcher or built-in button |
+| `Profile.lua` | Settings export and import as a string |
 | `Options.lua` | Settings panel, addon compartment, slash commands |
 
 ## Development

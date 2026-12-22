@@ -30,6 +30,7 @@ globals = {
 	"MapTweaks_OnAddonCompartmentLeave",
 	"SLASH_MAPTWEAKS1",
 	"SLASH_MAPTWEAKS2",
+	"StaticPopupDialogs",
 	SlashCmdList = { fields = { "MAPTWEAKS" } },
 }
 
@@ -84,4 +85,12 @@ read_globals = {
 	"UnitEffectiveLevel",
 	"UNKNOWN",
 	"WorldMapFrame",
+
+	"CreateSettingsButtonInitializer",
+	"SettingsPanel",
+	"OKAY",
+	"CANCEL",
+	"ChatFontNormal",
+	"ReloadUI",
+	"StaticPopup_Show",
 }

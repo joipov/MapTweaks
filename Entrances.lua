@@ -200,9 +200,13 @@ function ns.SetupEntrances(map)
 			return
 		end
 		elapsed = 0
-		local halfX, halfY = HalfExtents()
-		local markers = CollectMarkers()
+		-- Markers are only collected when this map has an entrance pin.
+		local halfX, halfY, markers
 		for pin in map:EnumeratePinsByTemplate(TEMPLATE) do
+			if not markers then
+				halfX, halfY = HalfExtents()
+				markers = CollectMarkers()
+			end
 			pin:SetShown(not Covered(pin, halfX, halfY, markers))
 		end
 	end)

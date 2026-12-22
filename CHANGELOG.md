@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.15
+
+Less work while the world map is open.
+
+### Changed
+
+- Flight points and docks are only compared with entrances when the open map has an entrance icon.
+
 ## 1.3.14
 
 Turning zone levels off or on updates the hover label at once, and settings can be reset.

@@ -1,7 +1,8 @@
 -- Unit tests for the pure parts of Map Tweaks.
 --   luajit tests/run.lua
 --   lua5.1 tests/run.lua
--- Files that build providers and pins are not loaded.
+-- Entrances.lua is run against a stand-in map. The other files that build
+-- providers and pins are not loaded.
 
 local root = (arg and arg[0] or "tests/run.lua"):match("^(.*)[/\\]tests[/\\]") or "."
 
@@ -110,6 +111,52 @@ end)
 test("profile import rejects another addon", function()
 	ns.db = ns.LoadDB(nil)
 	eq(ns.ImportProfile("!JPV:GearStats!{docks=false}"), nil, "other")
+end)
+
+test("entrance markers are only collected when the map has a pin", function()
+	local pins, asked, onUpdate = {}, 0, nil
+	_G.BaseMapPoiPinMixin = { CreateSubPin = function() return {} end }
+	_G.MapCanvasDataProviderMixin = {}
+	_G.CreateFromMixins = function() return {} end
+	_G.InCombatLockdown = function() return false end
+	local marker = {
+		GetPosition = function() return 0.5, 0.5 end,
+		IsShown = function() return true end,
+	}
+	local map = {
+		AddDataProvider = function() end,
+		GetCanvas = function()
+			return { GetWidth = function() return 1000 end, GetHeight = function() return 1000 end }
+		end,
+		GetScaleForMinZoom = function() return 1 end,
+		HookScript = function(_, _, fn) onUpdate = fn end,
+		EnumeratePinsByTemplate = function(_, template)
+			local list = pins
+			if template ~= "MapTweaksEntrancePinTemplate" then
+				asked = asked + 1
+				list = { [marker] = true }
+			end
+			return pairs(list)
+		end,
+	}
+	load("Entrances.lua")
+	ns.SetupEntrances(map)
+
+	onUpdate(map, 1)
+	eq(asked, 0, "no pin, no marker walk")
+
+	local function Pin(x)
+		return {
+			GetPosition = function() return x, x end,
+			SetShown = function(self, shown) self.shown = shown end,
+		}
+	end
+	local covered, clear = Pin(0.501), Pin(0.9)
+	pins = { [covered] = true, [clear] = true }
+	onUpdate(map, 1)
+	eq(asked, 2, "one walk over both marker templates for all pins")
+	eq(covered.shown, false, "covered pin hides")
+	eq(clear.shown, true, "clear pin shows")
 end)
 
 if failed > 0 then
