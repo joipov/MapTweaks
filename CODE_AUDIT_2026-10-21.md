@@ -55,7 +55,7 @@ checkable instead of silent.
   it reproduces, the port is mechanical (own-frame layer, drop
   `AddDataProvider` and the XML pin templates) and this note gets updated.
 - Map Tweaks has no master Enable row: the four per-feature rows are the
-  design. Recorded in STYLE.md.
+  design.
 - HiddenMaps draws over the same map at higher strata. Overlap is a
   test-and-see item, not a code change without a visible defect.
 
