@@ -14,13 +14,6 @@ local function Range(mapID)
 	end
 end
 
-local function Text(low, high)
-	if low == high then
-		return tostring(low)
-	end
-	return low .. "-" .. high
-end
-
 -- The bottom of a zone above you, your level inside one, and two under the top of a zone below you.
 local function ChallengeLevel(level, low, high)
 	if level < low then
@@ -31,13 +24,20 @@ local function ChallengeLevel(level, low, high)
 	return level
 end
 
-function ns.RefreshZoneLevels()
-	ns.zoneLevelsStamp = (ns.zoneLevelsStamp or 0) + 1
+local function Suffix(zone)
+	local level = UnitEffectiveLevel("player")
+	if zone.level ~= level then
+		local low, high = zone.low, zone.high
+		local color = GetRelativeDifficultyColor(level, ChallengeLevel(level, low, high))
+		local range = low == high and low or (low .. "-" .. high)
+		zone.level = level
+		zone.suffix = RGBTableToColorCode(color) .. " (" .. range .. ")" .. FONT_COLOR_CODE_CLOSE
+	end
+	return zone.suffix
 end
 
 function ns.SetupZoneLevels(map)
 	local byName, namedMap = {}, nil
-	local stamp
 
 	local function Zone(name)
 		local mapID = map:GetMapID()
@@ -56,40 +56,18 @@ function ns.SetupZoneLevels(map)
 
 	-- The hover label carries only the zone name. Hooking EvaluateLabels wrote a field onto the frame and the
 	-- map's data providers then failed, so the label's own update is what adds the range after it draws.
+	-- That update writes the plain name again every frame, so nothing has to be restored.
 	for other in pairs(map.dataProviders) do
 		if other.OnSetAreaLabel == AreaLabelDataProviderMixin.OnSetAreaLabel then
-			local shown, plain
 			other.Label:HookScript("OnUpdate", function(label)
-				if stamp ~= ns.zoneLevelsStamp then
-					shown, plain = nil, nil
-					stamp = ns.zoneLevelsStamp
+				if not ns.Enabled("zoneLevels") then
+					return
 				end
 				local text = label.Name:GetText()
-				if not ns.Enabled("zoneLevels") then
-					if plain and text == shown then
-						label.Name:SetText(plain)
-					end
-					shown, plain = nil, nil
-					return
-				end
-				if text == shown then
-					return
-				end
 				local zone = text and Zone(text)
-				if not zone then
-					shown, plain = text, nil
-					return
+				if zone then
+					label.Name:SetText(text .. Suffix(zone))
 				end
-				local level = UnitEffectiveLevel("player")
-				local color = GetRelativeDifficultyColor(level, ChallengeLevel(level, zone.low, zone.high))
-				plain = text
-				shown = text
-					.. RGBTableToColorCode(color)
-					.. " ("
-					.. Text(zone.low, zone.high)
-					.. ")"
-					.. FONT_COLOR_CODE_CLOSE
-				label.Name:SetText(shown)
 			end)
 		end
 	end

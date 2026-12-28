@@ -113,6 +113,38 @@ test("profile import rejects another addon", function()
 	eq(ns.ImportProfile("!JPV:GearStats!{docks=false}"), nil, "other")
 end)
 
+test("profile import reads data and never runs code", function()
+	ns.db = ns.LoadDB(nil)
+	local head = "!JPV:MapTweaks!"
+	for _, payload in ipairs({
+		"{[\"x\"]=(function() return 1 end)()}",
+		"{[\"x\"]=(\"y\"):rep(9)}",
+		"{[\"x\"]=1}, 2",
+		"{[\"x\"]=1",
+		"{[\"x\"]=\"open}",
+		"{[\"x\"]=nan}",
+		"",
+	}) do
+		eq(ns.ImportProfile(head .. payload), nil, payload)
+	end
+
+	local text = "quote \" slash \\ line\nreturn\r zero\0" .. "1 {[]=,}"
+	local before, seen = ns.LoadDB, nil
+	ns.LoadDB = function(data)
+		seen = data
+		return data
+	end
+	ns.db = { text = text, small = -0.00001, [3] = { on = true, off = false, empty = {} } }
+	local ok = ns.ImportProfile(ns.ExportProfile())
+	ns.LoadDB = before
+	eq(ok, true, "import")
+	eq(seen.text, text, "text")
+	eq(seen.small, -0.00001, "small")
+	eq(seen[3].on, true, "on")
+	eq(seen[3].off, false, "off")
+	eq(next(seen[3].empty), nil, "empty")
+end)
+
 test("entrance markers are only collected when the map has a pin", function()
 	local pins, asked, onUpdate = {}, 0, nil
 	_G.BaseMapPoiPinMixin = { CreateSubPin = function() return {} end }

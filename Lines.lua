@@ -436,7 +436,7 @@ function LineProviderMixin:RefreshAllData()
 	end
 	local map = self:GetMap()
 	local mapID = map:GetMapID()
-	if not (mapID and map:IsVisible()) then
+	if not (mapID and map:IsVisible() and ns.Enabled("docks")) then
 		self:RemoveAllData()
 		self.mapID = nil
 		return

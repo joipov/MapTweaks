@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.17
+
+Profile strings are read as data.
+
+### Fixed
+
+- Importing a profile string only reads data now. Before, a pasted string ran as Lua code.
+- Turning docks on or off updates the lines on an open map.
+
+### Changed
+
+- Zone levels on the map label take less work per frame.
+
 ## 1.3.16
 
 Maintenance release. Nothing changes in play.

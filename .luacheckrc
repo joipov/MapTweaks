@@ -10,8 +10,8 @@ exclude_files = {
 	"assets/",
 }
 
--- Unit tests run under plain Lua 5.1 / LuaJIT. Database.lua creates one event
--- frame at load, which the test stubs.
+-- Unit tests run under plain Lua 5.1 / LuaJIT. The test stubs the client
+-- globals it needs.
 files["tests/"] = {
 	std = "lua51",
 	globals = {

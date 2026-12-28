@@ -44,6 +44,9 @@ local function Apply(key)
 		if ns.RefreshDocks then
 			ns.RefreshDocks()
 		end
+		if ns.RefreshLines then
+			ns.RefreshLines()
+		end
 	elseif key == "exploration" then
 		if ns.RefreshExploration then
 			ns.RefreshExploration()
@@ -51,10 +54,6 @@ local function Apply(key)
 	elseif key == "entrances" then
 		if ns.RefreshEntrances then
 			ns.RefreshEntrances()
-		end
-	elseif key == "zoneLevels" then
-		if ns.RefreshZoneLevels then
-			ns.RefreshZoneLevels()
 		end
 	end
 end
