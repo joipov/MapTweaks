@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.16
+
+Maintenance release. Nothing changes in play.
+
+### Changed
+
+- The release build uses the current GitHub checkout action.
+
 ## 1.3.15
 
 Less work while the world map is open.
